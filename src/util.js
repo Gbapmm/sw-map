@@ -35,3 +35,8 @@ export const normalize = (s) =>
 
 /* Letra de columna de la cuadrícula: 0 → A */
 export const columnLetter = (x) => String.fromCharCode(65 + Math.floor(x));
+
+/* Carpeta raíz de la web. Se fija al cargar: cada idioma cuelga de su carpeta (/en/, /es/) y la URL cambia con él */
+export const ROOT = new URL(document.documentElement.dataset.root || './', location.href).href;
+/* URL completa de un archivo de public/ */
+export const asset = (path) => new URL(path, ROOT).href;

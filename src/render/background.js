@@ -1,7 +1,7 @@
 /* Fondo del mapa: cielo, estrellas que titilan, imagen de la galaxia con su halo y campo de estrellas WebGL. */
 import { ctx, camera, viewport, TILT, toScreenX, toScreenY } from '../view/camera.js';
 import { glCanvas, webglReady, drawStarField } from './webgl.js';
-import { hash3, makeCanvas, reducedMotion, TAU } from '../util.js';
+import { asset, hash3, makeCanvas, reducedMotion, TAU } from '../util.js';
 
 /* Centro y radio de la imagen de la galaxia, en casillas del mapa */
 const GALAXY_X = 10.95;
@@ -105,13 +105,13 @@ export function loadBackground() {
     for (let size = n / 2; size >= 1024; size /= 2) galaxyLevels.unshift([size, (previous = scaled(previous, size))]);
   };
   galaxy.onerror = () => {
-    if (!galaxy.src.includes('-m')) galaxy.src = 'galaxy-m.webp';
+    if (!galaxy.src.includes('-m')) galaxy.src = asset('galaxy-m.webp');
   };
-  galaxy.src = large ? 'galaxy.webp' : 'galaxy-m.webp';
+  galaxy.src = asset(large ? 'galaxy.webp' : 'galaxy-m.webp');
 
   const skyImage = new Image();
   skyImage.onload = () => (sky = skyImage);
-  skyImage.src = 'sky.webp';
+  skyImage.src = asset('sky.webp');
 }
 
 /* Dibuja un nivel de la galaxia, recortado a lo que se ve */

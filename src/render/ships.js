@@ -2,7 +2,7 @@
    o si falla, se ve un casco genérico hecho de cajas y secciones, sombreado cara a cara en el lienzo 2D. */
 import { ERAS } from '../data/index.js';
 import { ctx } from '../view/camera.js';
-import { reducedMotion, TAU } from '../util.js';
+import { asset, reducedMotion, TAU } from '../util.js';
 
 /* Cascos con modelo 3D: archivo en public/ y casco genérico que se ve mientras se descarga */
 const SHIP_MODELS = {
@@ -16,7 +16,7 @@ function shipModel(hull) {
   if (!loadedModels[hull]) {
     const entry = (loadedModels[hull] = {});
     import('./shipModel.js')
-      .then(({ loadShipModel }) => loadShipModel(SHIP_MODELS[hull].file))
+      .then(({ loadShipModel }) => loadShipModel(asset(SHIP_MODELS[hull].file)))
       .then((model) => (entry.model = model))
       .catch((error) => console.warn('Modelo 3D no disponible:', error));
   }

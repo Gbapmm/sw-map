@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Not on the map · Star Wars Holomap</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 12px;
+        padding: 16px;
+        text-align: center;
+        font:
+          20px/1.4 Georgia,
+          serif;
+        color: #f3e6c8;
+        background: #0c1628;
+      }
+      h1,
+      p {
+        margin: 0;
+        font-weight: 500;
+      }
+      [data-only='en'] main[lang='es'],
+      [data-only='es'] main[lang='en'] {
+        display: none;
+      }
+      a {
+        color: #d29c38;
+      }
+    </style>
+    <script>
+      /* Mismo criterio que i18n/index.js: el idioma de la URL, el último elegido o el del navegador.
+         Sin JavaScript se ven los dos. */
+      (() => {
+        let lang = location.pathname.match(/^\/(en|es)(\/|$)/)?.[1];
+        try {
+          lang ||= localStorage.getItem('lang');
+        } catch {}
+        if (lang !== 'en' && lang !== 'es') lang = navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+        document.documentElement.lang = document.documentElement.dataset.only = lang;
+        if (lang === 'es') document.title = 'No está en el mapa · Holomapa de Star Wars';
+      })();
+    </script>
+  </head>
+  <body>
+    <main lang="en">
+      <h1>Not on the map</h1>
+      <p><a href="/en/">Back to the galaxy</a></p>
+    </main>
+    <main lang="es">
+      <h1>No está en el mapa</h1>
+      <p><a href="/es/">Volver a la galaxia</a></p>
+    </main>
+  </body>
+</html>

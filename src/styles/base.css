@@ -96,3 +96,10 @@ button:hover {
     display: inline;
   }
 }
+
+/* Aviso si no hay JavaScript */
+noscript p {
+  position: absolute;
+  inset: 50% 16px auto;
+  text-align: center;
+}
