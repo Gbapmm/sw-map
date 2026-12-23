@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Star Wars Holomap</title>
+    <meta
+      name="description"
+      content="Interactive atlas of the Star Wars galaxy: over 750 planets and systems, nebulae, hyperspace routes and political control across three eras. Unofficial fan project."
+    />
+    <meta name="theme-color" content="#0c1628" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/index.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="map"
+      tabindex="0"
+      aria-label="Mapa de la galaxia. Flechas para desplazar, más y menos para el zoom."
+      data-t-label="mapLabel"
+    ></canvas>
+    <header>
+      <div class="lock">
+        <svg viewBox="0 0 30 60" width="30" height="60" aria-hidden="true">
+          <path fill="currentColor" d="M30 0A30 30 0 0 0 30 60z" />
+          <g fill="none" stroke="#0c1628" stroke-width="2.4">
+            <path d="M30 9A21 21 0 0 0 30 51M30 19A11 11 0 0 0 30 41" />
+          </g>
+          <circle cx="13" cy="18" r="4.6" fill="#0c1628" />
+        </svg>
+        <h1><small>Star Wars</small> <span data-t="holomap">Holomap</span></h1>
+        <svg viewBox="0 0 30 60" width="30" height="60" aria-hidden="true">
+          <path fill="currentColor" d="M0 0A30 30 0 0 1 0 60z" />
+          <g fill="none" stroke="#0c1628" stroke-width="2.4">
+            <path d="M0 9A21 21 0 0 1 0 51M0 19A11 11 0 0 1 0 41" />
+          </g>
+          <circle cx="17" cy="42" r="4.6" fill="#0c1628" />
+        </svg>
+      </div>
+      <div id="eras" role="group" aria-label="Época" data-t-label="era"></div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6" />
+            <path d="M15 15l5 5" /></svg
+          ><input
+            id="q"
+            type="text"
+            placeholder="Search the map"
+            aria-label="Buscar en el mapa"
+            data-t-ph="search"
+            data-t-label="search"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="sug"
+          />
+          <ul id="sug" role="listbox" aria-label="Sugerencias" data-t-label="suggestions" hidden></ul>
+        </div>
+      </div>
+    </header>
+
+    <nav id="rail" aria-label="Capas del mapa" data-t-label="layers">
+      <button id="m-rail" data-v="rail" aria-label="Ocultar filtros" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15.500 4 7.500 12l8 8" /></svg>
+      </button>
+      <button
+        id="m-control"
+        data-v="control"
+        aria-label="Control político y leyenda"
+        data-t-label="control"
+        aria-pressed="true"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path
+            d="M5 21V4M5 4.5c3-1.800 5 1.500 8 .5 2-.7 3.500-1 6-.5l-2.500 4.500L19 13.500c-2.500-.5-4 0-6 .5-3 1-5-2-8-.5"
+          />
+          <path class="off" d="M4 4l16 16" />
+        </svg>
+      </button>
+      <button id="m-region" data-v="region" aria-label="Regiones" data-t-label="regions" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="10" ry="7.500" />
+          <ellipse cx="12" cy="12" rx="6" ry="4.300" />
+          <circle cx="12" cy="12" r="1.400" fill="currentColor" />
+          <path class="off" d="M4 4l16 16" />
+        </svg>
+      </button>
+      <button
+        id="m-routes"
+        data-v="routes"
+        aria-label="Hyperspace and trade routes"
+        data-t-label="routes"
+        aria-pressed="true"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <circle cx="5" cy="18.500" r="2.300" />
+          <circle cx="19" cy="5.500" r="2.300" />
+          <path d="M7.300 18.300C15 18 9 7 16.700 5.800" />
+          <path class="off" d="M4 4l16 16" />
+        </svg>
+      </button>
+      <button id="m-nebulae" data-v="nebulae" aria-label="Nebulosas" data-t-label="nebulae" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path
+            d="M7 18.500c-2.800 0-4.500-1.800-4.500-4 0-2 1.500-3.600 3.500-3.900C6.200 7.600 8.600 5.500 11.500 5.500c2.500 0 4.600 1.500 5.400 3.700 2.600.1 4.600 2 4.600 4.600 0 2.700-2 4.700-4.800 4.700z"
+          />
+          <path d="M8 14.500c1.500-2.200 3.500-2.200 4.500-.7s3 1.200 4-.6" />
+          <path class="off" d="M4 4l16 16" />
+        </svg>
+      </button>
+      <button id="m-grid" data-v="grid" aria-label="Cuadrícula" data-t-label="grid" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M4 4h16v16H4zM9.300 4v16M14.700 4v16M4 9.300h16M4 14.700h16" />
+          <path class="off" d="M2 2l20 20" />
+        </svg>
+      </button>
+      <button id="m-labels" data-v="labels" aria-label="Planet names" data-t-label="labels" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M3 11.500V4h7.500L20.500 14 13 21.500z" />
+          <circle cx="7.500" cy="8.500" r="1.600" />
+          <path class="off" d="M4 4l16 16" />
+        </svg>
+      </button>
+      <div class="settings">
+        <button
+          id="m-settings"
+          aria-label="Settings"
+          data-t-label="settings"
+          aria-expanded="false"
+          aria-controls="settings"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M12 2.500v2.300M12 19.200v2.300M2.500 12h2.300M19.200 12h2.300M5.300 5.300l1.600 1.600M17.100 17.100l1.600 1.600M5.300 18.700l1.600-1.600M17.100 6.900l1.600-1.600"
+            />
+            <circle cx="12" cy="12" r="6.800" />
+          </svg>
+        </button>
+        <div id="settings" role="group" aria-label="Settings" data-t-label="settings" hidden>
+          <button id="zin" aria-label="Zoom in" data-t-label="zoomIn">+</button>
+          <button id="zout" aria-label="Zoom out" data-t-label="zoomOut">−</button>
+          <button id="m-lang" aria-label="Ver en español"><b>EN</b><i>ES</i></button>
+        </div>
+      </div>
+    </nav>
+    <div id="leg" role="group" aria-label="Leyenda" data-t-label="legend"></div>
+    <p id="privacy" data-t="privacy">No cookies or tracking</p>
+    <button id="back" hidden aria-label="Volver a la galaxia" data-t-label="back">
+      <span data-t="backShort">Back</span><span data-t="backRest"> to the galaxy</span>
+    </button>
+    <aside id="card" aria-label="Ficha" data-t-label="card" hidden><div id="facts"></div></aside>
+  </body>
+</html>

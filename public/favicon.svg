@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <!-- Las dos mitades del emblema del título, unidas. Los cortes son transparentes para que se vea bien sobre pestañas claras y oscuras. -->
+  <mask id="cut">
+    <rect width="60" height="60" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-width="3">
+      <path d="M30 9A21 21 0 0 0 30 51M30 19A11 11 0 0 0 30 41"/>
+      <path d="M30 9A21 21 0 0 1 30 51M30 19A11 11 0 0 1 30 41"/>
+    </g>
+    <circle cx="13" cy="18" r="5" fill="#000"/>
+    <circle cx="47" cy="42" r="5" fill="#000"/>
+  </mask>
+  <circle cx="30" cy="30" r="30" fill="#d29c38" mask="url(#cut)"/>
+</svg>

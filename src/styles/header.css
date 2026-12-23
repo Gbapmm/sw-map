@@ -1,0 +1,126 @@
+/* Cabecera: título con el emblema y selector de era */
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 12px 16px 30px;
+  pointer-events: none;
+  background: linear-gradient(#0c1628c7, #0c162870 50%, #0c162800);
+}
+header > * {
+  pointer-events: auto;
+}
+.lock {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: stretch;
+  color: var(--gold);
+}
+.lock svg {
+  height: 60px;
+  width: 30px;
+  flex: none;
+}
+h1 {
+  font-size: 33px;
+  line-height: 1;
+  text-transform: uppercase;
+  border-block: 3px solid;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.06em;
+  margin-right: 0;
+}
+h1 small {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  margin: 0 -0.42em 3px 0;
+}
+#eras {
+  display: flex;
+  /* En pantallas estrechas las eras pasan a dos líneas en vez de salirse */
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6px;
+}
+#eras button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  position: relative;
+}
+/* Separador: un rombo pequeño entre épocas */
+#eras button + button::before {
+  content: '';
+  position: absolute;
+  left: -2.5px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: var(--hair);
+  transform: translateY(-50%) rotate(45deg);
+}
+#eras button::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+#eras [aria-pressed='true'] {
+  color: var(--gold);
+}
+#eras [aria-pressed='true']::after {
+  transform: none;
+}
+@media (max-width: 600px) {
+  header {
+    padding: 8px 12px 22px;
+  }
+  .lock svg {
+    height: 44px;
+    width: 22px;
+  }
+  h1 {
+    font-size: 25px;
+    border-width: 2px;
+    padding: 0 12px;
+  }
+  h1 small {
+    font-size: 10.5px;
+    margin-bottom: 1px;
+  }
+  #eras button {
+    min-height: 30px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 0 8px;
+  }
+  #eras button::after {
+    left: 8px;
+    right: 8px;
+  }
+}
+/* Muy estrecho: menos espacio entre letras y entre eras para que quepan en una línea */
+@media (max-width: 420px) {
+  #eras button {
+    padding: 0 6px;
+    letter-spacing: 0.03em;
+  }
+  #eras button::after {
+    left: 6px;
+    right: 6px;
+  }
+}

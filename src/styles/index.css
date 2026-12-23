@@ -1,0 +1,15 @@
+/* Estilos de la página, por partes de la interfaz. Se enlaza desde index.html para que se aplique antes de
+   pintar nada (si lo cargara el JavaScript, la página se vería un momento sin estilos). */
+
+/* Tipografías alojadas en el proyecto (solo el subconjunto latino: basta para español e inglés) */
+@import '@fontsource/cinzel/latin-500.css';
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/eb-garamond/latin-400.css';
+@import '@fontsource/eb-garamond/latin-500.css';
+
+@import './base.css';
+@import './header.css';
+@import './search.css';
+@import './rail.css';
+@import './bottom.css';
+@import './card.css';

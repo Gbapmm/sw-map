@@ -1,0 +1,162 @@
+/* Columna de la izquierda: filtros de capas y, al pie, los ajustes (zoom e idioma) */
+#rail {
+  position: absolute;
+  left: 0;
+  top: 132px;
+  display: grid;
+  gap: 3px;
+  z-index: 4;
+}
+#rail button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #0c1628ee;
+  border: 1px solid var(--hair);
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+  color: var(--dim);
+  transition:
+    width 0.15s,
+    color 0.15s;
+}
+#rail svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#rail button:hover {
+  color: var(--gold);
+  width: 54px;
+}
+#rail [aria-pressed='true'] {
+  color: var(--gold);
+}
+#rail [aria-pressed='false'] svg {
+  opacity: 0.55;
+}
+#rail .off {
+  display: none;
+}
+#rail [aria-pressed='false'] .off {
+  display: inline;
+}
+@media (hover: hover) {
+  #rail button::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: calc(100% + 10px);
+    white-space: nowrap;
+    background: #0c1628f7;
+    border: 1px solid var(--hair);
+    color: var(--ink);
+    font:
+      500 16px 'EB Garamond',
+      serif;
+    padding: 4px 10px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #rail button:hover::after,
+  #rail button:focus-visible::after {
+    opacity: 1;
+  }
+}
+#rail #m-rail {
+  height: 30px;
+  min-height: 0;
+  color: var(--gold);
+}
+#m-rail svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.4;
+  transition: transform 0.15s;
+}
+#rail.shut #m-rail svg {
+  transform: rotate(180deg);
+}
+/* Recoger la columna oculta los filtros; los ajustes no son filtros y siguen ahí, justo bajo la flecha */
+#rail.shut > button:not(#m-rail) {
+  display: none;
+}
+/* Ajustes: el engranaje al pie de la columna, separado de los filtros porque no es una capa.
+   Despliega debajo el zoom y el idioma */
+#rail .settings {
+  display: grid;
+  gap: 3px;
+  margin-top: 14px;
+}
+#rail.shut .settings {
+  margin-top: 3px;
+}
+#rail #m-settings {
+  color: var(--gold);
+}
+#m-settings svg {
+  transition: transform 0.3s;
+}
+#m-settings[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+#settings {
+  display: grid;
+  gap: 3px;
+}
+#settings[hidden] {
+  display: none;
+}
+#zin,
+#zout {
+  font-size: 25px;
+  line-height: 1;
+}
+#rail #zin,
+#rail #zout {
+  color: var(--gold);
+}
+#rail #zin:hover,
+#rail #zout:hover {
+  color: var(--ink);
+}
+/* Idioma: arriba el actual, debajo el otro */
+#rail #m-lang {
+  grid-auto-flow: row;
+  align-content: center;
+  gap: 2px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+#m-lang b {
+  color: var(--gold);
+  font-weight: 600;
+}
+#m-lang i {
+  font-style: normal;
+  color: var(--dim);
+  opacity: 0.6;
+}
+#m-lang:hover i {
+  opacity: 1;
+  color: var(--ink);
+}
+.close #rail {
+  display: none;
+}
+@media (max-width: 600px) {
+  #rail button {
+    width: 46px;
+    height: 46px;
+  }
+  #rail #m-rail {
+    height: 36px;
+  }
+}

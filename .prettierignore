@@ -1,0 +1,9 @@
+dist
+node_modules
+package-lock.json
+# Tablas de datos: una fila por elemento, más fáciles de leer y comparar así
+src/data/planets.js
+src/data/nebulae.js
+src/data/ships.js
+src/data/routes.js
+src/i18n/en.js

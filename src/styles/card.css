@@ -1,0 +1,90 @@
+/* Ficha del planeta abierto y botón de volver */
+#card {
+  position: absolute;
+  right: max(24px, 5vw);
+  top: calc(50% + 40px);
+  transform: translateY(-50%);
+  width: min(400px, 38vw);
+  max-height: calc(100% - 170px);
+  overflow: auto;
+  border-block: 3px solid var(--gold);
+  background: #0c1628d0;
+  padding: 18px 24px 20px;
+  animation: in 0.5s 0.45s both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+  }
+}
+h2 {
+  font-size: 38px;
+  line-height: 1.05;
+  color: var(--gold);
+  text-wrap: balance;
+}
+.meta {
+  color: var(--dim);
+  margin-top: 4px;
+}
+.grid {
+  white-space: nowrap;
+}
+#txt {
+  margin-top: 10px;
+  font-size: 19px;
+}
+.src {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--dim);
+}
+.mas {
+  margin-top: 8px;
+}
+.mas a {
+  color: var(--gold);
+  font-size: 19px;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  display: inline-block;
+  padding: 7px 0;
+}
+.mas a:hover {
+  color: var(--ink);
+}
+#back {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  background: var(--veil);
+  border-block: 1px solid var(--gold);
+  z-index: 2;
+}
+@media (max-width: 1000px) {
+  #back {
+    top: auto;
+    bottom: 16px;
+  }
+}
+@media (max-width: 760px) {
+  #card {
+    inset: auto 0 0;
+    transform: none;
+    width: auto;
+    max-height: 50%;
+    border-bottom: 0;
+    background: var(--veil);
+    padding: 14px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  h2 {
+    font-size: 30px;
+  }
+  #back {
+    padding: 0 12px;
+    left: 10px;
+  }
+  #back [data-t='backRest'] {
+    display: none;
+  }
+}

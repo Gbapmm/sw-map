@@ -1,0 +1,112 @@
+/* Abajo: leyenda (a la derecha, junto a la escala que se dibuja en el mapa) y nota de privacidad (a la izquierda) */
+/* Leyenda: mismo trazo y letra que la escala, a su izquierda */
+#leg {
+  position: absolute;
+  right: 154px;
+  bottom: 23px;
+  z-index: 3;
+  max-width: calc(100vw - 170px);
+  display: grid;
+  gap: 9px;
+  justify-items: end;
+  pointer-events: none;
+}
+#leg ul {
+  list-style: none;
+  margin: 0;
+  padding: 2px 6px 5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1px 15px;
+  border: solid #d8c08a;
+  border-width: 0 0 1.4px;
+  position: relative;
+}
+#leg ul::before,
+#leg ul::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 5px;
+  border-left: 1.4px solid #d8c08a;
+}
+#leg ul::before {
+  left: 0;
+}
+#leg ul::after {
+  right: 0;
+}
+#leg li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 15px;
+  line-height: 1.3;
+  /* Sin fondo: un halo oscuro como el de los rótulos del mapa lo separa de lo que haya detrás */
+  text-shadow:
+    0 0 3px #0c1628,
+    0 0 6px #0c1628;
+  color: #d8c08a;
+}
+#leg i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.close #leg,
+.close #privacy {
+  display: none;
+}
+/* Nota de privacidad: discreta, abajo a la izquierda */
+#privacy {
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  z-index: 3;
+  pointer-events: none;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dim);
+  opacity: 0.75;
+  text-shadow:
+    0 0 6px var(--sky),
+    0 0 2px var(--sky);
+}
+@media (max-width: 800px) {
+  #leg {
+    right: 20px;
+    bottom: 64px;
+    max-width: min(640px, calc(100vw - 32px));
+  }
+}
+/* Móvil: sin nota de privacidad. La leyenda va abajo a la izquierda en una sola línea, algo más pequeña,
+   con su filete a la misma altura que el de la escala */
+@media (max-width: 600px) {
+  #leg {
+    left: 8px;
+    right: 100px;
+    bottom: 29px;
+    max-width: none;
+    justify-items: start;
+  }
+  #leg ul {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0 7px;
+    padding: 2px 4px 5px;
+  }
+  #leg li {
+    gap: 3px;
+    font-size: 12px;
+  }
+  #leg i {
+    width: 7px;
+    height: 7px;
+  }
+  #privacy {
+    display: none;
+  }
+}
