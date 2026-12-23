@@ -5,10 +5,10 @@ export const UI = {
   es: {
     title: 'Mapa de la galaxia de Star Wars: Holomapa interactivo',
     description:
-      'Atlas interactivo de la galaxia de Star Wars: más de 750 planetas y sistemas, nebulosas, rutas hiperespaciales y control político en tres eras. Proyecto de fan no oficial.',
+      'Atlas interactivo de la galaxia de Star Wars: más de 700 planetas y sistemas, nebulosas, rutas hiperespaciales y control político en tres eras. Proyecto de fan no oficial.',
     shareTitle: 'Holomapa de Star Wars',
     shareDescription:
-      'Atlas interactivo de la galaxia de Star Wars: más de 750 planetas y sistemas, nebulosas, rutas hiperespaciales y control político en tres eras.',
+      'Atlas interactivo de la galaxia de Star Wars: más de 700 planetas y sistemas, nebulosas, rutas hiperespaciales y control político en tres eras.',
     shareImageAlt: 'Mapa de la galaxia de Star Wars con planetas y rutas hiperespaciales',
     noScript: 'El mapa necesita JavaScript para funcionar.',
     holomap: 'Holomapa',
@@ -48,10 +48,10 @@ export const UI = {
   en: {
     title: 'Star Wars Galaxy Map: Interactive Holomap',
     description:
-      'Interactive atlas of the Star Wars galaxy: over 750 planets and systems, nebulae, hyperspace routes and political control across three eras. Unofficial fan project.',
+      'Interactive atlas of the Star Wars galaxy: over 700 planets and systems, nebulae, hyperspace routes and political control across three eras. Unofficial fan project.',
     shareTitle: 'Star Wars Holomap',
     shareDescription:
-      'Interactive atlas of the Star Wars galaxy: over 750 planets and systems, nebulae, hyperspace routes and political control across three eras.',
+      'Interactive atlas of the Star Wars galaxy: over 700 planets and systems, nebulae, hyperspace routes and political control across three eras.',
     shareImageAlt: 'Star Wars galaxy map with planets and hyperspace routes',
     noScript: 'The map needs JavaScript to work.',
     holomap: 'Holomap',

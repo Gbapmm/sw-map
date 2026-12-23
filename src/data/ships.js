@@ -3,5 +3,5 @@
    - casco: clave de SHIP_MODELS (modelo 3D) o de HULLS (casco genérico), en render/ships.js.
    - junto a: id del planeta junto al que se dibuja; vacío, en su posición por defecto. */
 export const SHIPS = [
-  ["libertysmisrule","Liberty’s Misrule","nueva","d","executor","Acorazado estelar","","Liberty%27s_Misrule","El antiguo Annihilator imperial. Eleodie Maracavanya se lo quedó en el 5 ABY y levantó a bordo una nación pirata sin planetas. Tres destructores que huían de Jakku saltaron hasta aquí creyendo que era del Remanente, y Maracavanya los destruyó. No tiene posición fija: se muestra cerca de Jakku por ese episodio."],
+  ["libertysmisrule","Liberty’s Misrule","nueva","d","executor","Acorazado estelar","","Liberty%27s_Misrule","Un superdestructor que sirvió al Imperio con el nombre de Annihilator, la nave insignia del gran general Cassio Tagge. En el 5 ABY, con el Imperio ya en retirada, Eleodie Maracavanya y su tripulación pirata lo capturaron, y lo rebautizaron en los meses previos a la batalla de Jakku. A bordo levantó las Latitudes Soberanas, una nación de piratas sin planeta propio, repartida entre esta nave y otras dos docenas. Tres destructores que huían de Jakku saltaron hasta aquí creyendo que seguía en manos imperiales, y Maracavanya los destruyó."],
 ];

@@ -12,16 +12,17 @@ import { hash3, hexToRgb, columnLetter } from '../util.js';
  * @property {string} region        Letra de REGIONS.
  * @property {0|1|2} tier           0 = gran mundo, 1 = intermedio, 2 = menor. Tamaño del punto y zoom al que sale el nombre.
  * @property {number} rank          Importancia: ordena el buscador y la prioridad de los rótulos.
- * @property {boolean} canon        Tiene ficha y texto propios (no generados).
- * @property {string} description   Vacío en los sistemas menores: el texto se genera (ui/describe.js).
+ * @property {boolean} canon        Mundo con ficha propia (no es un sistema menor).
+ * @property {string} description   Vacío en los sistemas menores sin texto propio: se genera (ui/describe.js).
  * @property {string} [wiki]        Título en Wookieepedia, si no coincide con el nombre.
- * @property {number} index         Posición en la lista. Semilla de su aspecto.
+ * @property {number} index         Número fijo, por orden de la lista. Semilla de su aspecto.
  * @property {string} gridCell      Casilla de la cuadrícula, p. ej. "R-16".
  * @property {boolean} isShip
  * @property {boolean} isNebula
  *
  * Aspecto (todos, aunque solo los planetas se dibujan como globo):
  * @property {string} look          Clave de LOOKS.
+ * @property {boolean} [customLook] Sistema menor con aspecto a medida en CUSTOM_LOOKS.
  * @property {string} [terrain]     Letras de TERRAIN (solo sistemas menores; puede ir vacío).
  * @property {number} shader        Tipo de superficie para render/planet.frag.
  * @property {number[][]} colors    Cuatro colores [r, g, b] de la superficie.
@@ -41,7 +42,7 @@ import { hash3, hexToRgb, columnLetter } from '../util.js';
 export const places = [];
 
 /* Planetas y sistemas */
-for (const [id, name, x, y, region, terrainOrLook, size, officialRank, text] of PLANETS) {
+for (const [id, name, x, y, region, terrainOrLook, size, officialRank, text, ownText] of PLANETS) {
   const canon = size > 0;
   places.push({
     id,
@@ -52,8 +53,8 @@ for (const [id, name, x, y, region, terrainOrLook, size, officialRank, text] of 
     look: terrainOrLook,
     tier: Math.min(2, officialRank + 1),
     canon,
-    description: canon ? text : '',
-    wiki: canon ? undefined : text,
+    description: (canon ? text : ownText) || '',
+    wiki: canon ? undefined : text || undefined,
   });
 }
 
@@ -114,16 +115,23 @@ for (const p of places) {
   if (known >= 0) p.tier = 0;
 }
 
-places.forEach((p, i) => (p.index = i));
+/* Números de los sistemas retirados de planets.js. No se reutilizan: el número es la semilla del aspecto y,
+   si se corriera, cambiarían todos los planetas que van detrás. */
+const RETIRED = [454, 455];
+let nextIndex = 0;
+for (const p of places) {
+  while (RETIRED.includes(nextIndex)) nextIndex++;
+  p.index = nextIndex++;
+}
 
 /** Lugares por id */
 export const placeById = Object.fromEntries(places.map((p) => [p.id, p]));
 
 /** Copia a los lugares los textos de los datos (nombre, descripción, clase de nave) tras cambiar de idioma */
 export function syncPlaceTexts() {
-  for (const [id, name, , , , , size, , text] of PLANETS) {
+  for (const [id, name, , , , , size, , text, ownText] of PLANETS) {
     placeById[id].name = name;
-    if (size > 0) placeById[id].description = text;
+    placeById[id].description = (size > 0 ? text : ownText) || '';
   }
   for (const [id, , , , , shipClass, , , description] of SHIPS)
     Object.assign(placeById[id], { shipClass, description });
@@ -187,21 +195,24 @@ for (const p of places) {
     const roll = hash3(p.index, 5, 2);
     p.look = RANDOM_LOOKS[RANDOM_ODDS.findIndex((v) => roll < v)];
   }
-  p.randomTint = true;
+  /* Con aspecto a medida, ni sorteo ni variación de color */
+  p.customLook = p.id in CUSTOM_LOOKS;
+  if (p.customLook) p.look = CUSTOM_LOOKS[p.id].split('|')[0];
+  p.randomTint = !p.customLook;
 }
 
 for (const p of places) {
   const custom = CUSTOM_LOOKS[p.id]?.split('|');
   const look = custom ? LOOKS[custom[0]] : LOOKS[p.look];
   p.shader = look.shader;
-  p.colors = (custom ? custom.slice(1) : look.colors).map(hexToRgb);
+  p.colors = (custom ? custom.slice(1, 5) : look.colors).map(hexToRgb);
   if (p.randomTint) {
     /* Los sistemas menores varían un poco el color, para que no haya dos iguales */
     const channel = [0, 1, 2].map((i) => 0.82 + 0.36 * hash3(p.index, i, 8));
     const light = 0.85 + 0.3 * hash3(p.index, 4, 8);
     p.colors = p.colors.map((c) => c.map((v, i) => Math.min(1, v * channel[i] * light)));
   }
-  p.atmosphere = hexToRgb(look.atmosphere);
+  p.atmosphere = hexToRgb(custom?.[5] || look.atmosphere);
   p.spin = (0.05 + ((p.index * 37) % 10) / 160) * (p.index % 5 ? 1 : -1);
   p.color =
     '#' +

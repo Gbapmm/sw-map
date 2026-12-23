@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-An interactive galaxy map of the Star Wars universe. The map includes over 750 planets and systems, as well as
+An interactive galaxy map of the Star Wars universe. The map includes over 700 planets and systems, as well as
 nebulae and other celestial bodies.
 
 The map has several filters, including:

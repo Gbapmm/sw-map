@@ -58,7 +58,7 @@ export const MINOR_ROUTES = [
   "namadii ansion gleeanselm dorin bilbringi palanhi borleias pantolomin coruscant",
   "ansion keitum",
   "vakkar palanhi caraad mefti uviuyexen",
-  "coruscant nacon empressteta byss cusver khomm botor abregado fondor thyferra",
+  "coruscant nacon empressteta byss khomm botor abregado fondor thyferra",
   "corsin ubduria obroaskai contruum montross gizer",
   "alderaan halais commenor",
   "fedalle lespectus kuat commenor",

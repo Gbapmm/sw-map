@@ -13,7 +13,8 @@ const IN_REGION = {
 const LOOKS = {
   city: 'City world', ocean: 'Oceans and continents', forest: 'Forests', plains: 'Grasslands', desert: 'Desert',
   redrock: 'Arid rock', lava: 'Volcanic', ice: 'Ice', swamp: 'Swamps', rock: 'Rocky', gas: 'Gas giant',
-  storm: 'Stormy ocean', tropic: 'Tropical archipelagos',
+  storm: 'Stormy ocean', tropic: 'Tropical archipelagos', cored: 'Cored planet',
+  banded: 'Banded rock', haze: 'Ammonia haze', industrial: 'Industrial world', crystal: 'Crystal', ringworld: 'Ringworld',
 };
 const TERRAIN = {
   d: 'deserts', f: 'forests', j: 'jungles', o: 'oceans', i: 'ice', s: 'swamps', c: 'cities', v: 'volcanoes', m: 'mountains',
@@ -128,23 +129,41 @@ const PLANETS = {
   kamino: 'A world of oceans and endless rain, beyond the known routes and erased from the Jedi archives. The Kaminoans, experts in cloning, created the Republic’s army here from the bounty hunter Jango Fett. After the Clone Wars, the Empire put an end to the cloning and bombarded its cities.',
   kefbir: 'An ocean moon in the Endor system, with grasslands and cliffs battered by the waves. The wreckage of the second Death Star fell into its sea, and Rey and Kylo Ren fought there. Jannah’s tribe, made up of former stormtroopers who had deserted the First Order, lived on the coast.',
   narshaddaa: 'Known as the Smuggler’s Moon, it orbits Nal Hutta and is entirely covered by cities. Its highest levels glitter with casinos and advertisements, while the lowest sink into poverty. The Hutts and other crime lords rule here, and there is always work for bounty hunters.',
+  /* Minor systems with their own text */
+  dassal: 'A system that lost its sun and all its inhabitants when the First Order moved Starkiller Base here to test it. Of its planets only Najra-Va survived, left with an enormous hole reaching down to its dead core after the First Order experimented on the planet and mined it. Poe Dameron and Kazuda Xiono discovered it in 34 ABY and faced several TIE fighters there, among them the TIE/ba of Holo, a First Order ace.',
+  griq: 'A remote place in the Unknown Regions, known for little more than its fearsome pits. On Pasaana, Finn warned that the First Order would throw them into the pits of Griq if they were captured.',
+  parnassos: 'The homeworld of Captain Phasma. It was a fertile world, colonised by the Con Star Mining Corporation, until a poorly maintained reactor caused a nuclear disaster and turned it into a desert. The company abandoned it and erased it from its records, and the survivors ended up divided into warring clans. Phasma left with Brendol Hux of the First Order, whose ship had crashed here.',
+  rakataprime: 'The homeworld of the Rakata, also known as Lehon. Legend has it that this long-extinct species pioneered hyperspace travel before being corrupted by the dark side. In the days of the First Order there was a refuelling station in its orbit.',
+  byss: 'A world hidden in the Deep Core, its surface banded in shades of brown, reached by the Byss Run. Palpatine secretly made it one of his throneworlds and built an Imperial citadel on it. His Grand Vizier, Mas Amedda, also retreated here. Decades later, Kylo Ren visited it in search of one of Palpatine’s bases.',
+  cerberon: 'A system that revolves around a black hole instead of a sun. Its worlds include Troithe, a city-planet that rivalled Coruscant for centuries. In 5 ABY, Hera Syndulla’s New Republic forces fought to take it from the Empire, and Alphabet Squadron was shot down in the counterattack by the 204th Imperial Fighter Wing.',
+  cosia: 'A world of hills and forests of cosa trees, where the Cosians, a reptilian species, build their cities. The largest is Nu-Cosa, although the planet has no official capital. It is the homeworld of Jedi Master Tera Sinube. The Empire occupied it and built a starport here.',
+  empressteta: 'An ecumenopolis at the gateway to the Deep Core, with its capital at Cinnagar, linked to Coruscant by the Koros Trunk Line. It is one of the oldest inhabited worlds in the galaxy, and the seat of the royal Keto family. During the Clone Wars, the Mining Guild, which dominated the planet, sided with the Separatists. In the days of the Empire, the planet was protected by the 15th Deep Core Reserve Fleet, as it lay on the edge of the Deep Core Security Zone.',
+  fex: 'A moon of Sha Qarot, bathed in the light of a red star, with crystallised mountains and crystal caves in shades of purple. It is stalked by Fexian skullborers, predators that feed on the brains of their prey. The Rebel Alliance considered it as a possible base and ruled it out.',
+  khomm: 'An ocean world, home to the Khommites and known for cloning. Clones created here can be recognised by the logo proteins that mark their origin.',
+  nacon: 'The homeworld of the Elnacon, with an ammonia-rich atmosphere. It lies on the Koros Trunk Line, between Coruscant and Empress Teta. Dava Cassamam, a cloud-miner on gas giants, came from here.',
+  ojom: 'A frozen world that receives few visitors. It is the homeworld of the Besalisks, who live in communities on floating glaciers. The species includes Dexter Jettster, owner of a well-known diner on Coruscant, and the Jedi general Pong Krell, who betrayed his clones on Umbara.',
+  vulpter: 'The homeworld of the Vulptereens, such as the podracer Dud Bolt. It is also a world of droid factories, tied to Arakyd Industries. Probe droids for the Empire were built here, as was the security droid K-2SO, who would end up fighting alongside Cassian Andor.',
+  circumtore: 'A ring-shaped world deep in Hutt Space, linked by hyperspace to Rorak and Nar Kaaga. The chef Strono Tuggs wondered whether such an unusual shape was the work of nature or of some civilisation.',
+  dandoran: 'A planet of lush forests and plentiful water in the heart of the Doran system. Cartels have often used it to conceal their smuggling operations. Former senator Johhar Kessen comes from here.',
+  dotharian: 'A world of rocky cliffs with some plant life. It is home to the fortress of the Mourner’s Wail Syndicate, led by Lord Khamdek. Around 3 ABY, former bounty hunter T’onga broke in seeking information on Nakano Lash, who had killed Khamdek’s son, and was captured.',
+  klatooine: 'A desert world, homeworld of the Klatooinians. It is also where Klatooine paddy frogs come from. Maz Kanata included a map of the planet in the book that would become known as the Smuggler’s Guide.',
 };
 
 const NEBULAE = {
-  akkadese: ['Akkadese Maelstrom', 'Gas, ice and giant rocks surround Kessel. The Kessel Run is the route charted through it, and inside lurk the Maw cluster and colossal creatures.'],
-  kaliida: ['Kaliida Nebula', 'A crossing ground for the neebray, near Naboo. Anakin Skywalker flew through it with Shadow Squadron to get ahead of the Malevolence, which could not fit.'],
-  abismokoboh: ['Koboh Abyss', 'A ship graveyard next to Koboh that smothers communications. Tanalorr hides inside, and only a special compass or the three aligned telescopes open the way.'],
-  nebkijimi: ['Kijimi Nebula', 'Thick gas dotted with great masses of ice. Around 3 ABY pirates haunted it, among the wrecks of the ships lost inside.'],
-  archeon: ['Archeon Nebula', 'Stars are born here, and its gas ignites if a proton torpedo hits it. Hera Syndulla took its smugglers’ passage to get Mon Mothma out of the Lothal sector.'],
-  vulpinus: ['Vulpinus Nebula', 'Hiding place of the great Imperial fleet that Gallius Rax kept concealed after the Battle of Endor, the Ravager among its ships.'],
-  ringali: ['Ringali Nebula', 'One of the most dangerous in the Core: its forces tore apart the moon Galitan.'],
-  kur: ['Kur Nebula', 'A vivid green. The Republic and the Jedi crushed part of the Nihil here, sent to their deaths by their own leader, Marchion Ro.'],
-  crushank: ['Crushank Nebulae', 'They hid the base where Doctor Cylo carried out his experiments for the Emperor, until Darth Vader found it.'],
-  monsua: ['Monsua Nebula', 'It stretches across the Moddell sector, the same as Endor. Han Solo and Leia Organa passed through it during the Civil War.'],
+  akkadese: ['Akkadese Maelstrom', 'A vast cloud of gas, ice and giant rocks that surrounds Kessel and prevents ships from reaching it with a direct hyperspace jump. The route charted through it is the Kessel Run, which Han Solo completed in record time aboard the Millennium Falcon. The Maw cluster and colossal creatures lurk inside.'],
+  kaliida: ['Kaliida Nebula', 'A nebula near Naboo and the nesting ground of the neebray, giant mantas that fly through space. During the Clone Wars, Anakin Skywalker crossed it with Shadow Squadron to get ahead of the Malevolence, which could not fit through, and save the Kaliida Shoals Medical Center. Years later, part of the rebel fleet hid here after the Battle of Mako-Ta.'],
+  abismokoboh: ['Koboh Abyss', 'A deadly nebula next to Koboh, seen as a ship graveyard, that blocks all communication signals. In the days of the High Republic, the Jedi Dagan Gera managed to cross it and discovered the planet Tanalorr inside. Since then, only a special compass or the three arrays of Koboh, once aligned, make it possible to cross safely.'],
+  nebkijimi: ['Kijimi Nebula', 'A nebula of thick gas next to Kijimi, dotted with great masses of ice. Among them drift the wrecks of the ships lost inside. Around 3 ABY it was frequented by pirates.'],
+  archeon: ['Archeon Nebula', 'A fiery mass of gas where stars are born, as beautiful as it is dangerous: many ships burn up within minutes of entering, and a single proton torpedo is enough to ignite it. The Archeon Pass, an old smuggling route, runs through it. Hera Syndulla followed it to get Mon Mothma out of the Lothal sector, pursued by the Empire.'],
+  vulpinus: ['Vulpinus Nebula', 'The hiding place of a great Imperial fleet that Gallius Rax kept concealed after the Battle of Endor, with the Super Star Destroyer Ravager among its ships. Although Grand Admiral Rae Sloane was nominally in command, it was Rax who pulled the strings, and his Shadow Council first met here. In 5 ABY the fleet left for Jakku for the final battle against the New Republic.'],
+  ringali: ['Ringali Nebula', 'One of the most dangerous nebulae in the Core, near the point where the Perlemian Trade Route meets the Hydian Way. Its forces partly tore apart the moon Galitan and turned it into an asteroid field. After the Battle of Endor, Hera Syndulla’s fleet was cornered here and used an old rebel broadcast hub on Galitan to call the New Republic for help.'],
+  kur: ['Kur Nebula', 'A vivid green nebula, the site of one of the great battles of the High Republic. Here the Republic and the Jedi crushed the forces of Kassav Milliko, one of the Nihil’s commanders. Their own leader, Marchion Ro, had sent them to their deaths to conceal the Nihil’s true numbers. Jedi Master Jora Malli fell in the fighting.'],
+  crushank: ['Crushank Nebulae', 'A group of nebulae in the Outer Rim that hid the base and fleet of Doctor Cylo, a scientist in the Emperor’s service. There he carried out his experiments and prepared the warriors he hoped would replace Darth Vader. After the Battle of Yavin, Vader discovered the base, and he later returned to hunt the doctor down.'],
+  monsua: ['Monsua Nebula', 'A nebula in the Moddell sector, the same one Endor belongs to. It hides a planet with no known name, far from the usual routes. During the Galactic Civil War, Han Solo and Leia Organa passed through it while fleeing the Empire.'],
 };
 
 const SHIPS = {
-  libertysmisrule: ['Star Dreadnought', 'The former Imperial Annihilator. Eleodie Maracavanya took it in 5 ABY and founded a planetless pirate nation on board. Three Star Destroyers fleeing Jakku jumped here thinking it belonged to the Remnant, and Maracavanya destroyed them. It has no fixed position: it is shown near Jakku because of that episode.'],
+  libertysmisrule: ['Star Dreadnought', 'A Super Star Destroyer that served the Empire as the Annihilator, the flagship of Grand General Cassio Tagge. In 5 ABY, with the Empire already in retreat, Eleodie Maracavanya and a pirate crew captured it, renaming it in the months before the Battle of Jakku. On board rose the Sovereign Latitudes, a pirate nation with no planet of its own, spread across this ship and some two dozen others. Three Star Destroyers fleeing Jakku jumped here believing it was still in Imperial hands, and Maracavanya destroyed them.'],
 };
 
 /* Sustituye en los datos los nombres y textos en español por los ingleses. Se llama una vez, antes de montar el mapa. */
@@ -165,7 +184,7 @@ export function translate({ REGIONS: regions, LOOKS: looks, TERRAIN: terrain, MA
   }
   for (const row of planets) {
     if (NAMES[row[0]]) row[1] = NAMES[row[0]];
-    if (row[6] && PLANETS[row[0]]) row[8] = PLANETS[row[0]];
+    if (PLANETS[row[0]]) row[row[6] ? 8 : 9] = PLANETS[row[0]];
   }
   for (const row of nebulae) [row[1], row[8]] = NEBULAE[row[0]];
   for (const row of ships) [row[5], row[8]] = SHIPS[row[0]];

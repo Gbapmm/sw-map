@@ -20,7 +20,7 @@ export function cardHtml(p) {
   if (p.isShip) meta = p.shipClass + '<br>' + ERAS[p.era].factions[p.faction].name + '</p>';
   let kind = '';
   if (p.isNebula) kind = '<br>' + tr('nebula');
-  else if (p.canon || p.terrain) kind = '<br>' + LOOKS[p.look].name;
+  else if (p.canon || p.terrain || p.customLook) kind = '<br>' + LOOKS[p.look].name;
   let note = '';
   if (p.isNebula) note = `<p class="src">${tr('nebulaNote')}</p>`;
   return (

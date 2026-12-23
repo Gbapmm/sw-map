@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Mapa galáctico interactivo del universo de Star Wars. El mapa incluye más de 750 planetas y sistemas, así como
+Mapa galáctico interactivo del universo de Star Wars. El mapa incluye más de 700 planetas y sistemas, así como
 nebulosas y otros cuerpos celestes.
 
 El mapa cuenta con diversos filtros, entre ellos:

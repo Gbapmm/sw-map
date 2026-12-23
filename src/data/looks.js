@@ -46,9 +46,41 @@ export const LOOKS = {
     colors: ['#0a5a80', '#23a5b0', '#eadcab', '#3f8a4c'],
     atmosphere: '#8fe0f0',
   },
+  cored: {
+    name: 'Planeta perforado',
+    shader: 10,
+    colors: ['#2e2a2a', '#5a5049', '#857668', '#aa9b88'],
+    atmosphere: '#8f8478',
+  },
+  banded: {
+    name: 'Roca veteada',
+    shader: 11,
+    colors: ['#33241b', '#6b4c36', '#9c7755', '#cdb08a'],
+    atmosphere: '#c09a74',
+  },
+  haze: {
+    name: 'Neblina de amoníaco',
+    shader: 12,
+    colors: ['#6a5a30', '#9c8748', '#bfa864', '#d8c68c'],
+    atmosphere: '#ece0a8',
+  },
+  industrial: {
+    name: 'Mundo industrial',
+    shader: 13,
+    colors: ['#2e2d2c', '#6a5a42', '#94805a', '#b5a27c'],
+    atmosphere: '#a8895a',
+  },
+  crystal: { name: 'Cristal', shader: 5, colors: ['#3a1a58', '#74459a', '#ac80c6', '#e8cdee'], atmosphere: '#e2607c' },
+  ringworld: {
+    name: 'Mundo anillo',
+    shader: 14,
+    colors: ['#1c3a48', '#54473a', '#857458', '#b8a88a'],
+    atmosphere: '#a9c8dc',
+  },
 };
 
-/* Aspecto a medida de planetas concretos: "tipo|color1|color2|color3|color4". */
+/* Aspecto a medida de planetas concretos: "tipo|color1|color2|color3|color4" y, si no vale
+   el halo de su tipo, "|halo" al final. */
 export const CUSTOM_LOOKS = {
   kashyyyk: 'forest|#1b4d52|#1c4524|#3c6b2e|#77803f',
   endor: 'forest|#2b5a70|#28502f|#4b7440|#7c8a5c',
@@ -121,6 +153,16 @@ export const CUSTOM_LOOKS = {
   morak: 'forest|#2c5a50|#2c5c2c|#547a38|#868c48',
   csilla: 'ice|#4a7aa8|#94b8d4|#dce8f2|#ffffff',
   exegol: 'storm|#0a0c14|#1a2030|#34405a|#5c6c8c',
+  dassal: 'cored|#2e2a2a|#5a5049|#857668|#aa9b88',
+  griq: 'rock|#26272a|#4b4c50|#74757a|#9c9da0|#18191c',
+  parnassos: 'desert|#543a42|#80595f|#a07a74|#bd9c88',
+  byss: 'banded|#33241b|#6b4c36|#9c7755|#cdb08a',
+  nacon: 'haze|#6a5a30|#9c8748|#bfa864|#d8c68c',
+  cerberon: 'city|#2b313b|#4a5563|#76808c|#3a3f4c|#8d93ad',
+  vulpter: 'industrial|#2e2d2c|#6a5a42|#94805a|#b5a27c',
+  fex: 'crystal|#3a1a58|#74459a|#ac80c6|#e8cdee',
+  circumtore: 'ringworld|#1c3a48|#54473a|#857458|#b8a88a',
+  rakataprime: 'forest|#1c5876|#27592f|#55823c|#a39a62',
   ahchto: 'ocean|#0e3450|#22607c|#3c6e44|#7c8a64',
 };
 

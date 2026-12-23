@@ -22,7 +22,7 @@ const spanish = {
     name,
     factions: Object.values(factions).map(({ name, tiny }) => ({ name, tiny })),
   })),
-  planets: PLANETS.map((row) => [row[1], row[8]]),
+  planets: PLANETS.map((row) => [row[1], row[8], row[9]]),
   nebulae: NEBULAE.map((row) => [row[1], row[8]]),
   ships: SHIPS.map((row) => [row[5], row[8]]),
 };
@@ -38,7 +38,7 @@ function restoreSpanish() {
     era.name = spanish.eras[i].name;
     Object.values(era.factions).forEach((f, j) => Object.assign(f, spanish.eras[i].factions[j]));
   });
-  PLANETS.forEach((row, i) => ([row[1], row[8]] = spanish.planets[i]));
+  PLANETS.forEach((row, i) => ([row[1], row[8], row[9]] = spanish.planets[i]));
   NEBULAE.forEach((row, i) => ([row[1], row[8]] = spanish.nebulae[i]));
   SHIPS.forEach((row, i) => ([row[5], row[8]] = spanish.ships[i]));
 }

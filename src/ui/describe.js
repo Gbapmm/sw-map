@@ -1,4 +1,4 @@
-/* Descripción generada de los sistemas menores, que no tienen texto propio. Dice su terreno, su región
+/* Descripción generada de los sistemas menores que no tienen texto propio. Dice su terreno, su región
    y por qué rutas pasa o, si no pasa ninguna, el mundo conocido más cercano. */
 import { REGIONS, TERRAIN } from '../data/index.js';
 import { places, placeById } from '../world/places.js';
