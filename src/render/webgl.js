@@ -52,7 +52,7 @@ if (gl) {
     gl.enable(gl.SCISSOR_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    planetUniforms = uniformsOf(planetProgram, 'c r rot sd kind ring oc a0 a1 a2 a3 at');
+    planetUniforms = uniformsOf(planetProgram, 'c r rot turn sd kind ring oc a0 a1 a2 a3 at');
     setupStarField();
   }
   glCanvas.addEventListener('webglcontextlost', () => (webglReady = false));
@@ -86,18 +86,35 @@ export function clearWebGL() {
   gl.clear(gl.COLOR_BUFFER_BIT);
 }
 
-/* Dibuja el globo de un planeta con centro (x, y) y radio r, en píxeles físicos del lienzo WebGL. t: tiempo en ms */
-export function drawGlobe(p, x, y, r, t) {
-  const ring = RINGS[p.id] || 0;
+/* Matriz que lleva de la pantalla a la superficie del planeta: lo que lo ha girado el usuario, la inclinación de su eje y
+   su propio giro */
+function orientation([roll, pitch], spin, drag) {
+  const rotate = (a, b, angle) => [
+    a * Math.cos(angle) - b * Math.sin(angle),
+    a * Math.sin(angle) + b * Math.cos(angle),
+  ];
+  const column = (x, y, z) => {
+    [x, z] = rotate(x, z, drag);
+    [x, y] = rotate(x, y, roll);
+    [z, y] = rotate(z, y, pitch);
+    [x, z] = rotate(x, z, spin);
+    return [x, y, z];
+  };
+  return [...column(1, 0, 0), ...column(0, 1, 0), ...column(0, 0, 1)];
+}
+
+/* Dibuja el globo de un planeta con centro (x, y) y radio r, en píxeles físicos del lienzo WebGL. t: tiempo en ms;
+   ring: estilo del anillo, 0 si no lleva o si se pinta aparte (render/ring.js) */
+export function drawGlobe(p, x, y, r, t, ring = RINGS[p.id] || 0) {
   const half = Math.ceil(r * (ring ? 1.62 : 1.4));
   y = glCanvas.height - y;
   gl.scissor(Math.floor(x - half), Math.floor(y - half), half * 2, half * 2);
   gl.uniform2f(planetUniforms.c, x, y);
   gl.uniform1f(planetUniforms.r, r);
-  gl.uniform1f(
-    planetUniforms.rot,
-    p.index * 1.7 + (p.spinOffset || 0) + (reducedMotion ? 0 : (t / 1000) * p.spin * 2.4),
-  );
+  const spin = p.phase + (reducedMotion ? 0 : (t / 1000) * p.spin);
+  const drag = -(p.spinOffset || 0);
+  gl.uniform1f(planetUniforms.rot, spin + drag);
+  gl.uniformMatrix3fv(planetUniforms.turn, false, orientation(p.axis, spin, drag));
   gl.uniform1f(planetUniforms.sd, p.index * 1.37 + 2);
   gl.uniform1f(planetUniforms.kind, p.shader);
   gl.uniform1f(planetUniforms.ring, ring);

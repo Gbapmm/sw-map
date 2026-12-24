@@ -1,7 +1,7 @@
 /* Lugares del mapa: planetas, naves-nación y nebulosas, todos en una sola lista.
    Se montan una vez al cargar, a partir de las filas de data/. */
 import { PLANETS, BEST_KNOWN, SHIPS, NEBULAE, LOOKS, CUSTOM_LOOKS, TERRAIN } from '../data/index.js';
-import { hash3, hexToRgb, columnLetter } from '../util.js';
+import { hash3, hexToRgb, columnLetter, TAU } from '../util.js';
 
 /**
  * @typedef {object} Place
@@ -27,7 +27,9 @@ import { hash3, hexToRgb, columnLetter } from '../util.js';
  * @property {number} shader        Tipo de superficie para render/planet.frag.
  * @property {number[][]} colors    Cuatro colores [r, g, b] de la superficie.
  * @property {number[]} atmosphere  Color [r, g, b] del halo.
- * @property {number} spin          Velocidad de giro.
+ * @property {number} spin          Velocidad de giro, en radianes por segundo; negativa, al revés.
+ * @property {number} phase         Giro inicial.
+ * @property {number[]} axis        Eje de giro: inclinación hacia la derecha y hacia el espectador, en radianes.
  * @property {string} color         Color "#rrggbb" para el punto de luz y el globo plano.
  *
  * Naves: hull, era, faction, shipClass, anchorId, anchorX, anchorY.
@@ -140,6 +142,11 @@ export function syncPlaceTexts() {
 
 /* Planetas con anillos, y estilo del anillo en el shader */
 export const RINGS = { kuat: 1, bothawui: 2, lahmu: 3 };
+/** Eje de los anillos, como Place.axis */
+export const RING_AXIS = [0.306, 0.263];
+
+/* Lo que tarda un planeta en dar una vuelta, entre el más rápido y el más lento */
+const SPIN_SECONDS = [150, 400];
 
 /* ---------- Separación ----------
    Algunos mundos comparten punto en el mapa oficial. Se apartan lo justo para que sus globos
@@ -213,7 +220,14 @@ for (const p of places) {
     p.colors = p.colors.map((c) => c.map((v, i) => Math.min(1, v * channel[i] * light)));
   }
   p.atmosphere = hexToRgb(custom?.[5] || look.atmosphere);
-  p.spin = (0.05 + ((p.index * 37) % 10) / 160) * (p.index % 5 ? 1 : -1);
+  /* Cada mundo gira a su ritmo, hacia su lado y con su propio eje. Los que tienen anillos, a la par que ellos */
+  const random = (k) => hash3(p.index, k, 21);
+  const ringed = !!RINGS[p.id];
+  p.spin =
+    (TAU / (SPIN_SECONDS[0] + random(1) * (SPIN_SECONDS[1] - SPIN_SECONDS[0]))) * (ringed || random(2) < 0.5 ? 1 : -1);
+  p.axis = ringed ? RING_AXIS : [(random(3) - 0.5) * 2.4, (random(4) - 0.5) * 1.2];
+  /* El planeta perforado empieza enseñando el pozo */
+  p.phase = look === LOOKS.cored ? -TAU / 4 - Math.sign(p.spin) * 0.5 : p.index * 1.7;
   p.color =
     '#' +
     p.colors[2]

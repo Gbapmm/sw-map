@@ -21,6 +21,8 @@ import {
 import { glCanvas, webglReady, nebulaReady, clearWebGL, drawGlobe, drawNebulaGas } from './webgl.js';
 import { drawBackground, glowSprite } from './background.js';
 import { drawShip } from './ships.js';
+import { drawRingModel, hasRingModel } from './ring.js';
+import { drawDebris } from './asteroids.js';
 import {
   TITLE_FONT,
   occupied,
@@ -312,26 +314,6 @@ function drawRoutes(alpha) {
   }
 }
 
-/* Escombros de un planeta destruido: rocas girando despacio */
-function drawDebris(x, y, r, t) {
-  for (let i = 0; i < 70; i++) {
-    const angle = hash3(i, 1, 1) * TAU + (reducedMotion ? 0 : t * (0.00003 + hash3(i, 6, 1) * 0.00005));
-    const dist = Math.sqrt(hash3(i, 2, 1)) * r * 1.25;
-    const size = r * (0.025 + hash3(i, 3, 1) ** 3 * 0.2);
-    const px = x + Math.cos(angle) * dist;
-    const py = y + Math.sin(angle) * dist * 0.55;
-    const turn = angle * 3;
-    ctx.fillStyle = ['#9a8d7e', '#5a5048', '#c2b4a0'][i % 3];
-    ctx.beginPath();
-    for (let k = 0; k < 6; k++)
-      ctx.lineTo(
-        px + Math.cos(k * 1.05 + turn) * size * (0.7 + hash3(i, k, 4) * 0.5),
-        py + Math.sin(k * 1.05 + turn) * size * (0.7 + hash3(i, k, 5) * 0.5),
-      );
-    ctx.fill();
-  }
-}
-
 /* Globo plano, si no hay WebGL */
 function drawFlatGlobe(p, x, y, r) {
   const gradient = ctx.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r);
@@ -398,14 +380,22 @@ function drawPlaces(t, alpha) {
   if (webglReady && realGlobes.length) {
     clearWebGL();
     for (const p of realGlobes)
-      drawGlobe(p, p.screen.x * pixelRatio, p.screen.y * pixelRatio, placeRadius(p) * pixelRatio, t);
+      drawGlobe(
+        p,
+        p.screen.x * pixelRatio,
+        p.screen.y * pixelRatio,
+        placeRadius(p) * pixelRatio,
+        t,
+        hasRingModel(p, placeRadius(p)) ? 0 : RINGS[p.id],
+      );
     ctx.globalAlpha = alpha;
     blitWebGL();
   }
   ctx.globalAlpha = alpha;
   for (const p of globes) {
-    if (isRubble(p)) drawDebris(p.screen.x, p.screen.y, placeRadius(p), t);
+    if (isRubble(p)) drawDebris(p, p.screen.x, p.screen.y, placeRadius(p), t);
     else if (!webglReady) drawFlatGlobe(p, p.screen.x, p.screen.y, placeRadius(p));
+    drawRingModel(p, p.screen.x, p.screen.y, placeRadius(p), t);
   }
 
   for (const p of visible) if (p.isShip) drawShip(p, p.screen.x, p.screen.y, placeRadius(p) * 1.15, t);
@@ -644,7 +634,7 @@ function drawFocusedPlaces(t) {
         ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(glCanvas, 0, 0, half * 2, half * 2, pos.x - w, pos.y - w, w * 2, w * 2);
       } else ctx.drawImage(glowSprite(p.nebulaColors[0]), pos.x - r, pos.y - r, r * 2, r * 2);
-    } else if (isRubble(p)) drawDebris(pos.x, pos.y, r, t);
+    } else if (isRubble(p)) drawDebris(p, pos.x, pos.y, r, t);
     else if (webglReady) {
       /* Se dibuja a una resolución limitada (quality.globeMax) y se amplía al copiarlo */
       const margin = RINGS[p.id] ? 1.62 : 1.4;
@@ -655,10 +645,11 @@ function drawFocusedPlaces(t) {
       );
       const half = Math.ceil(globeRadius * margin);
       clearWebGL();
-      drawGlobe(p, half, half, globeRadius, t);
+      drawGlobe(p, half, half, globeRadius, t, hasRingModel(p, r) ? 0 : RINGS[p.id]);
       const w = (half * r) / globeRadius;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(glCanvas, 0, 0, half * 2, half * 2, pos.x - w, pos.y - w, w * 2, w * 2);
     } else drawFlatGlobe(p, pos.x, pos.y, r);
+    drawRingModel(p, pos.x, pos.y, r, t);
   }
 }

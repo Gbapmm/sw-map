@@ -4,15 +4,23 @@ import { ERAS } from '../data/index.js';
 import { ctx } from '../view/camera.js';
 import { asset, reducedMotion, TAU } from '../util.js';
 
-/* Cascos con modelo 3D: archivo en public/ y casco genérico que se ve mientras se descarga */
+/* Modelos 3D: archivo en public/ y, en las naves, casco genérico que se ve mientras se descarga */
 const SHIP_MODELS = {
   executor: { file: 'models/executor-lite.glb', fallback: 'long' },
+  /* El anillo de astilleros de Kuat (render/ring.js) */
+  kuatRing: { file: 'models/kuat-ring-lite.glb' },
+  /* Asteroides (render/asteroids.js) */
+  asteroid1: { file: 'models/asteroid-1-lite.glb' },
+  asteroid2: { file: 'models/asteroid-2-lite.glb' },
+  asteroid3: { file: 'models/asteroid-3-lite.glb' },
+  asteroid4: { file: 'models/asteroid-4-lite.glb' },
 };
 
 /* Modelos ya pedidos, por casco: { model } cuando están listos */
 const loadedModels = {};
 
-function shipModel(hull) {
+/** El modelo de un casco, o undefined mientras no esté listo */
+export function shipModel(hull) {
   if (!loadedModels[hull]) {
     const entry = (loadedModels[hull] = {});
     import('./shipModel.js')

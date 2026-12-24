@@ -1,5 +1,5 @@
 precision highp float;
-uniform vec2 c;uniform float r,rot,sd,kind,ring,oc;uniform vec3 a0,a1,a2,a3,at;
+uniform mat3 turn;uniform vec2 c;uniform float r,rot,sd,kind,ring,oc;uniform vec3 a0,a1,a2,a3,at;
 float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<8;i++){if(float(i)>=oc)break;s+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
@@ -44,8 +44,8 @@ void main(){
  vec2 u=(gl_FragCoord.xy-c)/r;float q=length(u),px=1.5/r;vec3 L=normalize(vec3(-.58,.5,.62));vec4 o=vec4(0);
  if(q<1.+px){
   vec3 N=vec3(u,sqrt(max(0.,1.-q*q)));
-  mat2 T=mat2(.94,.34,-.34,.94);vec3 p=N;p.xy=T*p.xy;float C=cos(rot),S=sin(rot);p=vec3(C*p.x-S*p.z,p.y,S*p.x+C*p.z);
-  vec3 l=L;l.xy=T*l.xy;l=vec3(C*l.x-S*l.z,l.y,S*l.x+C*l.z);
+  vec3 p=turn*N;
+  vec3 l=turn*L;
   vec3 col,em=vec3(0);float d=dot(N,L),sp=0.,bump=0.,cl=0.;
   if(K(4.)){float w=fb(vec3(p.x*2.,p.y*5.,p.z*2.)+sd);float b=p.y*7.+w*2.4;col=ramp(.5+.5*sin(b)*(.65+.35*sin(b*2.7+1.)));col*=.86+.3*fb(vec3(p.x*4.,p.y*26.,p.z*4.));}
   else{
@@ -72,7 +72,7 @@ void main(){
   col+=em*(K(3.)?1.-.45*li:1.-smoothstep(-.1,.32,d));
   float f=pow(1.-N.z,2.6);col=mix(col,at*1.15,f*.8*smoothstep(-.25,.7,d));
   float al=1.-smoothstep(1.-px,1.+px*.2,q);
-  if(K(10.)){float w=axd(p);vec4 b=bore(p,vec3(S,0,-C),l);float k=1.-smoothstep(HR-px,HR+px,w);col=mix(col,b.rgb,k);al*=mix(1.,b.a,k);}
+  if(K(10.)){float w=axd(p);vec4 b=bore(p,-turn[2],l);float k=1.-smoothstep(HR-px,HR+px,w);col=mix(col,b.rgb,k);al*=mix(1.,b.a,k);}
   o=vec4(min(col,1.)*al,al);}
  if(q>1.-px){float g=exp(-(q-1.)*13.)*smoothstep(-.35,.8,dot(normalize(u),normalize(L.xy)))*.6*smoothstep(1.4,1.15,q);vec4 k=vec4(at*g,g*.35);o=o+k*(1.-o.a);}
  if(ring>.5){vec2 w=mat2(.95,.3,-.3,.95)*u;float e=length(vec2(w.x,w.y/.26));float i0=ring>2.5?1.22:ring>1.5?1.3:1.38,m=smoothstep(i0,i0+px*2.,e)*smoothstep(1.52+px*2.,1.52,e);if(q<1.&&w.y>0.)m=0.;float s=.55+.45*step(.35,fract(atan(w.y/.26,w.x)*14.));vec3 kc=vec3(.74,.77,.8);if(ring>2.5){s=.55+.6*n3(vec3(e*38.,1.,2.));kc=vec3(.72,.68,.6);}else if(ring>1.5){vec2 a=vec2(w.x,w.y/.26);s=.8+.5*n3(vec3(a*30.,5.));m*=smoothstep(.5,.62,n3(vec3(a*22.,9.)));kc=vec3(.62,.56,.48);}vec3 k=kc*s*(w.x<.0?1.:.6);o=mix(o,vec4(k,1.),m*.95);}

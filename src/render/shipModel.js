@@ -33,7 +33,7 @@ varying vec2 vUv;
 varying vec3 vNormal, vTangent, vBitangent;
 uniform sampler2D colorMap, normalMap, roughnessMap;
 uniform vec3 light, tint;
-uniform float tintStrength, glowLevel, isGlow;
+uniform float tintStrength, glowLevel, isGlow, exposure;
 void main() {
   vec4 color = texture2D(colorMap, vUv);
   // Motores y ventanas: luz que se suma, sin sombrear
@@ -48,7 +48,7 @@ void main() {
   vec3 albedo = color.rgb * mix(vec3(1.0), tint * 1.35, tintStrength);
   float rim = pow(1.0 - max(0.0, n.z), 4.0) * 0.12;
   gl_FragColor = vec4(
-    albedo * (ambient + diffuse * vec3(1.02, 0.98, 0.92)) +
+    albedo * (ambient + diffuse * vec3(1.02, 0.98, 0.92)) * exposure +
     specular * vec3(1.0, 0.97, 0.9) +
     rim * mix(vec3(0.5, 0.65, 0.9), tint, tintStrength),
     1.0);
@@ -63,6 +63,11 @@ function normalize3(v) {
 }
 
 const hexToUnitRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+/* Píxeles del lienzo por unidad de dibujo, también si está girado */
+const pixelScale = (ctx) => {
+  const { a, b } = ctx.getTransform();
+  return Math.hypot(a, b) || 1;
+};
 const isPowerOfTwo = (n) => (n & (n - 1)) === 0;
 
 /* Número pseudoaleatorio fijo en [0, 1) para la partícula n del polvo estelar */
@@ -71,20 +76,10 @@ function dustRandom(n) {
   return v - Math.floor(v);
 }
 
-/** Descarga y prepara un modelo .glb. `source` es una URL o un ArrayBuffer ya descargado. */
-export async function loadShipModel(source) {
-  const buffer = typeof source === 'string' ? await (await fetch(source)).arrayBuffer() : source;
+/* Todos los modelos comparten lienzo y contexto: los navegadores limitan cuántos puede haber */
+let shared;
 
-  /* Un .glb es una cabecera de 12 bytes, un bloque JSON (la descripción) y un bloque binario (los datos) */
-  const view = new DataView(buffer);
-  const jsonLength = view.getUint32(12, true);
-  const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLength)));
-  const binaryStart = 28 + jsonLength;
-  const bufferView = (i) => {
-    const v = gltf.bufferViews[i];
-    return new Uint8Array(buffer, binaryStart + (v.byteOffset || 0), v.byteLength);
-  };
-
+function openContext() {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 16;
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
@@ -104,10 +99,32 @@ export async function loadShipModel(source) {
   gl.useProgram(program);
 
   const uniform = {};
-  for (const name of 'rotation partOffset partScale uvTransform colorMap normalMap roughnessMap light tint tintStrength glowLevel isGlow'.split(
+  for (const name of 'rotation partOffset partScale uvTransform colorMap normalMap roughnessMap light tint tintStrength glowLevel isGlow exposure'.split(
     ' ',
   ))
     uniform[name] = gl.getUniformLocation(program, name);
+  const context = { canvas, gl, program, uniform, lost: false };
+  canvas.addEventListener('webglcontextlost', () => (context.lost = true));
+  return context;
+}
+
+/** Descarga y prepara un modelo .glb. `source` es una URL o un ArrayBuffer ya descargado. */
+export async function loadShipModel(source) {
+  const buffer = typeof source === 'string' ? await (await fetch(source)).arrayBuffer() : source;
+
+  /* Un .glb es una cabecera de 12 bytes, un bloque JSON (la descripción) y un bloque binario (los datos) */
+  const view = new DataView(buffer);
+  const jsonLength = view.getUint32(12, true);
+  const gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLength)));
+  const binaryStart = 28 + jsonLength;
+  const bufferView = (i) => {
+    const v = gltf.bufferViews[i];
+    return new Uint8Array(buffer, binaryStart + (v.byteOffset || 0), v.byteLength);
+  };
+
+  shared ??= openContext();
+  const context = shared;
+  const { canvas, gl, program, uniform } = context;
 
   /* Búferes de la GPU, creados la primera vez que se usa cada bloque de datos */
   const gpuBuffers = {};
@@ -187,26 +204,32 @@ export async function loadShipModel(source) {
     );
   };
 
-  let contextLost = false;
-  canvas.addEventListener('webglcontextlost', () => (contextLost = true));
-
   return {
     get ready() {
-      return !contextLost;
+      return !context.lost;
     },
 
     /** Pinta la nave centrada en (x, y) del lienzo 2D; mide unos 2·radius de proa a popa.
         yaw: giro alrededor del eje vertical; pitch: inclinación hacia el espectador; tint y
-        tintStrength: color que se mezcla con el casco; glowLevel: intensidad de motores y ventanas. */
-    draw(ctx, x, y, radius, { yaw = 0, pitch = 0.42, tint = '#ffffff', tintStrength = 0, glowLevel = 1 } = {}) {
-      if (contextLost) return false;
-      const size = Math.max(16, Math.min(2048, Math.ceil(radius * 2 * (ctx.getTransform().a || 1))));
-      if (canvas.width < size || canvas.width > size * 2.5) canvas.width = canvas.height = size;
+        tintStrength: color que se mezcla con el casco; glowLevel: intensidad de motores y ventanas;
+        exposure: luz sobre el casco (más de 1, más claro);
+        quality: con 2 se pinta al doble y se reduce, para que una nave pequeña no salga con grano. */
+    draw(
+      ctx,
+      x,
+      y,
+      radius,
+      { yaw = 0, pitch = 0.42, tint = '#ffffff', tintStrength = 0, glowLevel = 1, exposure = 1, quality = 1 } = {},
+    ) {
+      if (context.lost) return false;
+      const size = Math.max(16, Math.min(2048, Math.ceil(radius * 2 * quality * pixelScale(ctx))));
+      if (canvas.width < size || canvas.width > size * 4) canvas.width = canvas.height = size;
       const W = canvas.width;
 
       gl.viewport(0, W - size, size, size);
       gl.enable(gl.SCISSOR_TEST);
-      gl.scissor(0, W - size, size, size);
+      /* Se limpia un borde de más: si no, al copiar se colarían restos de una nave mayor */
+      gl.scissor(0, W - size - 2, size + 2, size + 2);
       gl.clearColor(0, 0, 0, 0);
       gl.depthMask(true);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -221,6 +244,7 @@ export async function loadShipModel(source) {
       gl.uniform3fv(uniform.tint, hexToUnitRgb(tint));
       gl.uniform1f(uniform.tintStrength, tintStrength);
       gl.uniform1f(uniform.glowLevel, glowLevel);
+      gl.uniform1f(uniform.exposure, exposure);
       gl.uniform1i(uniform.colorMap, 0);
       gl.uniform1i(uniform.normalMap, 1);
       gl.uniform1i(uniform.roughnessMap, 2);
@@ -269,7 +293,7 @@ export async function loadShipModel(source) {
       time,
       { yaw = 1.05, pitch = 0.42, pace = 1, dust = 1, dustReach = 1.15, still = false, ...options } = {},
     ) {
-      if (contextLost) return false;
+      if (context.lost) return false;
       const T = still ? 0 : time / 1000;
       const M = T * pace; // tiempo del movimiento: balanceo y polvo
       const swayYaw = yaw + Math.sin(M * 0.43) * 0.035;
